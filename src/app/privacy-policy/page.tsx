@@ -175,7 +175,7 @@ export default function PrivacyPolicyPage() {
             <Strong>개인정보 보호책임자:</Strong> 한로로 팬사이트 관리자
           </ContactItem>
           <ContactItem>
-            <Strong>이메일:</Strong> khs39200@gmail.com
+            <Strong>이메일:</Strong> roromewith@gmail.com
           </ContactItem>
         </ContactBox>
       </Section>
