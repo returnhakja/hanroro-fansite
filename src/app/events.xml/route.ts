@@ -17,7 +17,7 @@ const EVENT_TYPE_LABEL: Record<string, string> = {
 export async function GET() {
   await connectDB();
 
-  const events = await Event.find().sort({ date: -1 }).limit(5).lean();
+  const events = await Event.find().select("-posterUrl").sort({ date: -1 }).limit(5).lean();
 
   const items = events
     .map((event) => {

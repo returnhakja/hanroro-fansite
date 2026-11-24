@@ -4,6 +4,7 @@ import connectDB from "@/lib/db/mongoose";
 import Event from "@/lib/db/models/Event";
 import StructuredData from "@/components/seo/StructuredData";
 import EventDetailClient from "./EventDetailClient";
+import { toPublicImageUrl } from "@/lib/media/dataUriImage";
 import type { Event as EventApiType } from "@/types/api/event";
 import {
   buildStartDate,
@@ -50,7 +51,12 @@ export async function generateMetadata({
       endTime: event.endTime as string | undefined,
       place: event.place as string | undefined,
     });
-    const posterUrl = event.posterUrl as string | undefined;
+    // base64 포스터를 그대로 넣으면 og:image 가 깨지고 HTML 이 수 MB 가 되므로 이미지 주소로
+    const posterUrl = toPublicImageUrl(
+      event.posterUrl as string | undefined,
+      `/api/events/${id}/poster`,
+      event.updatedAt as Date | undefined,
+    );
 
     return {
       title,
@@ -116,7 +122,12 @@ export default async function EventDetailPage({
       const time = event.time as string | undefined;
       const endTime = event.endTime as string | undefined;
       const place = event.place as string | undefined;
-      const posterUrl = event.posterUrl as string | undefined;
+      const posterPath = toPublicImageUrl(
+        event.posterUrl as string | undefined,
+        `/api/events/${id}/poster`,
+        event.updatedAt as Date | undefined,
+      );
+      const posterUrl = posterPath;
       const eventType = event.type as string;
 
       initialEvent = {
@@ -154,7 +165,7 @@ export default async function EventDetailPage({
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         image: posterUrl
-          ? [posterUrl]
+          ? [posterUrl.startsWith("/") ? `${BASE_URL}${posterUrl}` : posterUrl]
           : [`${BASE_URL}/og/default.jpg`],
         location: {
           "@type": "Place",

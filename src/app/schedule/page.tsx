@@ -2,6 +2,7 @@ import { cache, Suspense } from "react";
 import type { Metadata } from "next";
 import connectDB from "@/lib/db/mongoose";
 import Event from "@/lib/db/models/Event";
+import { toPublicImageUrl } from "@/lib/media/dataUriImage";
 import StructuredData from "@/components/seo/StructuredData";
 import SchedulePageClient from "./SchedulePageClient";
 import { buildStartDate, getSchemaEventType } from "@/lib/utils/eventSchema";
@@ -109,7 +110,13 @@ export default async function SchedulePage() {
               eventAttendanceMode:
                 "https://schema.org/OfflineEventAttendanceMode",
               image: event.posterUrl
-                ? [event.posterUrl]
+                ? [
+                    toPublicImageUrl(
+                      event.posterUrl as string,
+                      `${BASE_URL}/api/events/${eventId}/poster`,
+                      event.updatedAt as Date | undefined,
+                    ),
+                  ]
                 : [`${BASE_URL}/og/default.jpg`],
               location: {
                 "@type": "Place",
