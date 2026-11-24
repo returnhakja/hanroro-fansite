@@ -63,11 +63,16 @@ export default function GameHubPage() {
         <HubSub>즐기고 싶은 게임을 골라보세요</HubSub>
       </HubHeader>
       <GameGrid>
-        <GameCard href="/game/music">
-          <GameIcon><IconMusic /></GameIcon>
-          <GameName>음악 맞추기</GameName>
-          <GameDesc>짧은 스니펫만 듣고 곡 제목을 맞춰보세요. 난이도별 랭킹.</GameDesc>
-        </GameCard>
+        {/*
+          음악 맞추기·로로비트는 유튜브 플레이어를 화면에 숨긴 채 소리만 재생하고 있어
+          유튜브 API 약관(플레이어 노출 필수)에 맞게 바꿀 때까지 잠시 숨김.
+          되살릴 때는 아래 카드 주석을 풀고 next.config.js 의 리다이렉트와 sitemap 항목을 복구.
+          <GameCard href="/game/music">
+            <GameIcon><IconMusic /></GameIcon>
+            <GameName>음악 맞추기</GameName>
+            <GameDesc>짧은 스니펫만 듣고 곡 제목을 맞춰보세요. 난이도별 랭킹.</GameDesc>
+          </GameCard>
+        */}
         <GameCard href="/game/rorosi">
           <GameIcon><IconTimer /></GameIcon>
           <GameName>로로시 게임</GameName>
@@ -78,11 +83,13 @@ export default function GameHubPage() {
           <GameName>공연 맞추기</GameName>
           <GameDesc>무대 사진으로 공연 날짜와 장소를 맞혀보세요.</GameDesc>
         </GameCard>
-        <GameCard href="/game/rhythm">
-          <GameIcon><IconRhythm /></GameIcon>
-          <GameName>로로비트</GameName>
-          <GameDesc>노래에 맞춰 떨어지는 노트를 정확한 타이밍에 눌러보세요.</GameDesc>
-        </GameCard>
+        {/* 로로비트 — 위와 같은 이유로 잠시 숨김
+          <GameCard href="/game/rhythm">
+            <GameIcon><IconRhythm /></GameIcon>
+            <GameName>로로비트</GameName>
+            <GameDesc>노래에 맞춰 떨어지는 노트를 정확한 타이밍에 눌러보세요.</GameDesc>
+          </GameCard>
+        */}
       </GameGrid>
     </HubWrapper>
   );

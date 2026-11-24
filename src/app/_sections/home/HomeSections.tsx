@@ -30,7 +30,7 @@ const SHORTCUTS = [
   { href: "/schedule", label: "SCHEDULE", title: "일정", desc: "다가오는 공연과 방송" },
   { href: "/setlist", label: "SETLIST", title: "셋리스트", desc: "공연별 곡 순서 기록" },
   { href: "/gallery", label: "GALLERY", title: "갤러리", desc: "팬들이 올린 사진" },
-  { href: "/game", label: "GAME", title: "게임", desc: "음악 맞추기, 로로비트" },
+  { href: "/game", label: "GAME", title: "게임", desc: "로로시 게임, 공연 맞추기" },
 ];
 
 export function HomeShortcuts() {

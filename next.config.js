@@ -57,6 +57,15 @@ const nextConfig = {
       bodySizeLimit: "10mb", // 이미지 업로드 지원
     },
   },
+  // 음악 맞추기·로로비트 임시 비공개 (유튜브 플레이어 약관 대응 전까지) → 게임 허브로 보냄
+  async redirects() {
+    return [
+      { source: "/game/music", destination: "/game", permanent: false },
+      { source: "/game/music/:path*", destination: "/game", permanent: false },
+      { source: "/game/rhythm", destination: "/game", permanent: false },
+      { source: "/game/rhythm/:path*", destination: "/game", permanent: false },
+    ];
+  },
   // 보안 응답 헤더 (CSP는 외부 스크립트/styled-components 호환성 검토 후 별도 설계)
   async headers() {
     return [
