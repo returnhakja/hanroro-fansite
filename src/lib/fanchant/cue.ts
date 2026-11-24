@@ -21,7 +21,8 @@ type LineKind = 'artist' | 'cheer' | 'mixed' | 'rest';
 
 function toCue(text: string): string {
   const words = text.trim().split(/\s+/).filter(Boolean);
-  if (words.length <= CUE_WORDS) return words.join(' ') + ' …';
+  // 이미 짧으면(주고받는 응원의 한로로 부분 등) 그대로 — 잘린 것처럼 보이지 않게 "…" 없이
+  if (words.length <= CUE_WORDS) return words.join(' ');
   return words.slice(0, CUE_WORDS).join(' ') + ' …';
 }
 
