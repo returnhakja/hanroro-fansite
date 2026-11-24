@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db/mongoose';
 import Fanchant from '@/lib/db/models/Fanchant';
 import { requireAuth } from '@/lib/auth/middleware';
+import { normalizeMelonUrl } from '@/lib/fanchant/cue';
 import { parseLyrics } from '@/lib/utils/parseLyrics';
 
 // PUT /api/admin/fanchants/[id] - 응원법 수정
@@ -15,7 +16,7 @@ async function handlePut(
     }
     const { id } = await context.params;
     const body = await req.json();
-    const { songTitle, album, albumImageUrl, order, lyricsRaw } = body;
+    const { songTitle, album, albumImageUrl, order, lyricsRaw, melonUrl } = body;
 
     if (!songTitle || !album) {
       return NextResponse.json(
@@ -28,15 +29,21 @@ async function handlePut(
 
     const fanchant = await Fanchant.findByIdAndUpdate(
       id,
-      {
-        $set: {
-          songTitle,
-          album,
-          albumImageUrl,
-          order: order ?? 0,
-          lyrics: parseLyrics(lyricsRaw ?? ''),
-        },
-      },
+      (() => {
+        const melon = normalizeMelonUrl(melonUrl);
+        return {
+          $set: {
+            songTitle,
+            album,
+            albumImageUrl,
+            order: order ?? 0,
+            lyrics: parseLyrics(lyricsRaw ?? ''),
+            ...(melon ? { melonUrl: melon } : {}),
+          },
+          // 칸을 비우면 링크도 지운다
+          ...(melon ? {} : { $unset: { melonUrl: 1 } }),
+        };
+      })(),
       { new: true }
     );
 

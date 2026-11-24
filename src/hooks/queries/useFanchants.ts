@@ -2,8 +2,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/queryKeys';
 import type { ILyricLine, ILyricSegment } from '@/lib/db/models/Fanchant';
 import { getAuthHeader } from '@/lib/auth/authHeader';
-import type { Fanchant, FanchantFormData } from '@/types/api/fanchant';
-export type { ILyricLine, ILyricSegment, Fanchant, FanchantFormData };
+import type { Fanchant, FanchantFormData, PublicFanchant } from '@/types/api/fanchant';
+export type { ILyricLine, ILyricSegment, Fanchant, FanchantFormData, PublicFanchant };
 
 // ─── 공개 훅 ─────────────────────────────────────────────────────
 export function useFanchants() {
@@ -13,7 +13,7 @@ export function useFanchants() {
       const res = await fetch('/api/fanchants');
       if (!res.ok) throw new Error('응원법 목록을 불러올 수 없습니다');
       const data = await res.json();
-      return (data.fanchants || []) as Fanchant[];
+      return (data.fanchants || []) as PublicFanchant[];
     },
   });
 }

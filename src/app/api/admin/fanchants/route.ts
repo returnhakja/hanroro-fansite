@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db/mongoose';
 import Fanchant from '@/lib/db/models/Fanchant';
 import { requireAuth } from '@/lib/auth/middleware';
+import { normalizeMelonUrl } from '@/lib/fanchant/cue';
 import { parseLyrics } from '@/lib/utils/parseLyrics';
 
 // GET /api/admin/fanchants - 응원법 목록
@@ -23,7 +24,7 @@ async function handleGet() {
 async function handlePost(req: NextRequest) {
   try {
     const body = await req.json();
-    const { songTitle, album, albumImageUrl, order, lyricsRaw } = body;
+    const { songTitle, album, albumImageUrl, order, lyricsRaw, melonUrl } = body;
 
     if (!songTitle || !album) {
       return NextResponse.json(
@@ -38,6 +39,7 @@ async function handlePost(req: NextRequest) {
       songTitle,
       album,
       albumImageUrl,
+      melonUrl: normalizeMelonUrl(melonUrl),
       order: order ?? 0,
       lyrics: parseLyrics(lyricsRaw ?? ''),
     });

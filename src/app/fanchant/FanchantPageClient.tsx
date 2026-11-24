@@ -29,6 +29,8 @@ import {
   LyricsBlock,
   LyricLine,
   LyricSpan,
+  FoldChip,
+  MelonLink,
   EmptyMessage,
   FloatingBar,
   FloatingLabel,
@@ -214,7 +216,7 @@ export default function FanchantPageClient() {
                       >
                         <LegendRow>
                           <LegendItem $type="artist" $night={nightMode}>
-                            ● 한로로 파트
+                            ● 한로로 파트(신호어)
                           </LegendItem>
                           <LegendItem $type="fan" $night={nightMode}>
                             ● 응원 구호
@@ -228,27 +230,35 @@ export default function FanchantPageClient() {
                         </LegendRow>
 
                         <LyricsBlock $fontSize={fontSize}>
-                          {fanchant.lyrics.map((line, idx) => {
-                            // 구 포맷({ text, type }) 호환
-                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                            const raw = line as any;
-                            const segments =
-                              Array.isArray(line.segments) && line.segments.length > 0
-                                ? line.segments
-                                : [{ text: raw.text ?? '', type: raw.type ?? 'artist' }];
-                            const isRest =
-                              segments.length === 1 && segments[0].type === 'rest';
-                            return (
-                              <LyricLine key={idx} $isRest={isRest} $night={nightMode}>
-                                {segments.map((seg, segIdx) => (
+                          {/* 저작권 대응: 서버(/api/fanchants)에서 가사 전문 대신 신호어로 줄여서 내려줌 */}
+                          {fanchant.lines.map((line, idx) =>
+                            line.kind === 'fold' ? (
+                              <LyricLine key={idx} $isRest={false} $night={nightMode}>
+                                <FoldChip $night={nightMode}>♪ 한로로 파트 {line.count}줄</FoldChip>
+                              </LyricLine>
+                            ) : (
+                              <LyricLine key={idx} $isRest={line.isRest} $night={nightMode}>
+                                {line.segments.map((seg, segIdx) => (
                                   <LyricSpan key={segIdx} $type={seg.type} $night={nightMode}>
                                     {seg.text}
                                   </LyricSpan>
                                 ))}
                               </LyricLine>
-                            );
-                          })}
+                            )
+                          )}
                         </LyricsBlock>
+
+                        {fanchant.melonUrl && (
+                          <MelonLink
+                            $night={nightMode}
+                            href={fanchant.melonUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>전체 가사</span>
+                            <strong>멜론에서 보기 →</strong>
+                          </MelonLink>
+                        )}
                       </SongCardBody>
                     )}
                   </AnimatePresence>

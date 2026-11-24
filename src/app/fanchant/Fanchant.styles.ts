@@ -377,3 +377,34 @@ export const Toggle = styled.button<{ $on: boolean; $night: boolean }>`
     transition: left ${theme.transitions.fast};
   }
 `;
+
+// 접힌 한로로 파트 ("♪ 한로로 파트 N줄")
+export const FoldChip = styled.span<{ $night: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8em;
+  color: ${({ $night }) => ($night ? night.rest : theme.colors.textTertiary)};
+  background: ${({ $night }) => ($night ? night.border : theme.colors.surfaceAlt)};
+`;
+
+// 곡별 멜론 링크 (관리자가 넣은 경우만 노출)
+export const MelonLink = styled.a<{ $night: boolean }>`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  text-decoration: none;
+  color: ${({ $night }) => ($night ? night.textSecondary : theme.colors.textSecondary)};
+  background: ${({ $night }) => ($night ? night.border : theme.colors.surfaceAlt)};
+
+  strong {
+    color: ${({ $night }) => ($night ? night.fan : theme.colors.primary)};
+    white-space: nowrap;
+  }
+`;

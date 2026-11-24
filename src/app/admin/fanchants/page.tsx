@@ -19,6 +19,7 @@ const EMPTY_FORM: FanchantFormData = {
   songTitle: '',
   album: '',
   albumImageUrl: '',
+  melonUrl: '',
   order: 0,
   lyricsRaw: '',
 };
@@ -47,6 +48,7 @@ export default function AdminFanchantsPage() {
       songTitle: f.songTitle,
       album: f.album,
       albumImageUrl: f.albumImageUrl ?? '',
+      melonUrl: f.melonUrl ?? '',
       order: f.order,
       lyricsRaw: unparseLyrics(f.lyrics),
     });
@@ -178,6 +180,18 @@ export default function AdminFanchantsPage() {
                       onChange={e => setForm(p => ({ ...p, albumImageUrl: e.target.value }))}
                       placeholder="https://..."
                     />
+                  </FormGroup>
+
+                  <FormGroup>
+                    <Label>멜론 링크 (선택)</Label>
+                    <Input
+                      value={form.melonUrl ?? ''}
+                      onChange={e => setForm(p => ({ ...p, melonUrl: e.target.value }))}
+                      placeholder="멜론 앱 곡 화면 → 공유 → 링크 복사"
+                    />
+                    <HelpText>
+                      응원법 화면에는 가사 전체 대신 신호어만 보여요. 여기 넣은 링크로 &quot;전체 가사는 멜론에서&quot; 버튼이 생겨요. 비우면 버튼이 안 보여요.
+                    </HelpText>
                   </FormGroup>
 
                   <FormGroup>

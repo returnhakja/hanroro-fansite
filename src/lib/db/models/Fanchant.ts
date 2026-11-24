@@ -16,6 +16,7 @@ export interface IFanchant extends Document {
   songTitle: string;
   album: string;
   albumImageUrl?: string;
+  melonUrl?: string; // 관리자가 직접 넣는 멜론 곡 링크 (전체 가사 안내용)
   order: number;
   lyrics: ILyricLine[];
   createdAt: Date;
@@ -46,6 +47,7 @@ const fanchantSchema = new Schema<IFanchant>(
     songTitle: { type: String, required: true },
     album: { type: String, required: true },
     albumImageUrl: { type: String },
+    melonUrl: { type: String },
     order: { type: Number, default: 0 },
     lyrics: { type: [lyricLineSchema], default: [] },
   },
