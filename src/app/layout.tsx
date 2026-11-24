@@ -187,7 +187,8 @@ export default function RootLayout({
     name: "한로로 팬사이트",
     alternateName: "HANRORO Fansite",
     url: SITE_URL,
-    logo: `${SITE_URL}/assets/한로로프로필사진.jpg`,
+    // 팬사이트 자체 로고 (아티스트 사진을 사이트 로고로 쓰지 않음)
+    logo: `${SITE_URL}/logo.png`,
     description: SITE_DESCRIPTION,
     sameAs: [
       "https://www.youtube.com/channel/UCrDa_5OU-rhvXqWlPx5hgKQ",

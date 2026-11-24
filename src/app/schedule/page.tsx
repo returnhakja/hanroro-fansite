@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/한로로프로필사진.jpg",
+        url: "/og/default.jpg",
         width: 1200,
         height: 630,
         alt: "한로로 일정",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "일정 | 한로로 팬사이트",
     description: "한로로의 다가오는 공연, 팬미팅, 방송 일정을 확인하세요.",
-    images: ["/assets/한로로프로필사진.jpg"],
+    images: ["/og/default.jpg"],
   },
   alternates: {
     canonical: `${BASE_URL}/schedule`,
@@ -110,7 +110,7 @@ export default async function SchedulePage() {
                 "https://schema.org/OfflineEventAttendanceMode",
               image: event.posterUrl
                 ? [event.posterUrl]
-                : [`${BASE_URL}/assets/한로로프로필사진.jpg`],
+                : [`${BASE_URL}/og/default.jpg`],
               location: {
                 "@type": "Place",
                 name: event.place ?? "미정",

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/한로로프로필사진.jpg",
+        url: "/og/default.jpg",
         width: 1200,
         height: 630,
         alt: "한로로 공연 일정",

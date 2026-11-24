@@ -16,8 +16,8 @@ declare global {
 
 const SDK_SRC = "https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js";
 const SITE_URL = "https://www.hanroro.co.kr";
-// 한글 파일명은 인코딩해야 카카오 스크랩 시 안전
-const DEFAULT_IMAGE = encodeURI(`${SITE_URL}/assets/한로로프로필사진.jpg`);
+// 기본 공유 이미지: 사이트 공용 OG 이미지 (1200x630)
+const DEFAULT_IMAGE = `${SITE_URL}/og/default.jpg`;
 
 let loadPromise: Promise<any> | null = null;
 

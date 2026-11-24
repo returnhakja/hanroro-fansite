@@ -72,7 +72,7 @@ export async function generateMetadata({
           ? [{ url: posterUrl, alt: title }]
           : [
               {
-                url: "/assets/한로로프로필사진.jpg",
+                url: "/og/default.jpg",
                 width: 1200,
                 height: 630,
                 alt: title,
@@ -83,7 +83,7 @@ export async function generateMetadata({
         card: "summary_large_image",
         title: `${title} | 한로로 팬사이트`,
         description,
-        images: posterUrl ? [posterUrl] : ["/assets/한로로프로필사진.jpg"],
+        images: posterUrl ? [posterUrl] : ["/og/default.jpg"],
       },
       alternates: {
         canonical,
@@ -155,7 +155,7 @@ export default async function EventDetailPage({
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         image: posterUrl
           ? [posterUrl]
-          : [`${BASE_URL}/assets/한로로프로필사진.jpg`],
+          : [`${BASE_URL}/og/default.jpg`],
         location: {
           "@type": "Place",
           name: place ?? "미정",
