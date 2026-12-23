@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { PUBLIC_LIST_CACHE_HEADERS } from '@/lib/media/dataUriImage';
 import mongoose from 'mongoose';
 import connectDB from '@/lib/db/mongoose';
 import Concert from '@/lib/db/models/Concert';
@@ -56,7 +57,7 @@ export async function GET(request: Request) {
         ],
       });
       const page = Math.floor(rank / DEFAULT_LIMIT) + 1;
-      return NextResponse.json({ page });
+      return NextResponse.json({ page }, { headers: PUBLIC_LIST_CACHE_HEADERS });
     }
 
     const fetchAll = searchParams.get('all') === 'true';
@@ -83,7 +84,7 @@ export async function GET(request: Request) {
         page: 1,
         totalPages: 1,
         totalCount: concertsWithSetlists.length,
-      });
+      }, { headers: PUBLIC_LIST_CACHE_HEADERS });
     }
 
     const [concerts, totalCount] = await Promise.all([
@@ -102,7 +103,7 @@ export async function GET(request: Request) {
       page,
       totalPages,
       totalCount,
-    });
+    }, { headers: PUBLIC_LIST_CACHE_HEADERS });
   } catch (error) {
     console.error('공연 목록 조회 오류:', error);
     return NextResponse.json(

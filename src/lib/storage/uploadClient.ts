@@ -52,7 +52,7 @@ export async function uploadToR2(
   const res = await fetch(`/api/upload?type=${type}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ filename: file.name, contentType: file.type }),
+    body: JSON.stringify({ filename: file.name, contentType: file.type, size: file.size }),
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -81,7 +81,7 @@ export async function uploadAdminImage(
   const res = await fetch('/api/admin/upload?type=concertgame', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
-    body: JSON.stringify({ filename: file.name, contentType: file.type }),
+    body: JSON.stringify({ filename: file.name, contentType: file.type, size: file.size }),
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));

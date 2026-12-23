@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { PUBLIC_LIST_CACHE_HEADERS } from '@/lib/media/dataUriImage';
 import connectDB from '@/lib/db/mongoose';
 import Fanchant from '@/lib/db/models/Fanchant';
 import { toCueLines } from '@/lib/fanchant/cue';
@@ -19,7 +20,7 @@ export async function GET() {
       order: f.order,
       lines: toCueLines(f.lyrics ?? []),
     }));
-    return NextResponse.json({ fanchants });
+    return NextResponse.json({ fanchants }, { headers: PUBLIC_LIST_CACHE_HEADERS });
   } catch (error) {
     console.error('응원법 목록 조회 오류:', error);
     return NextResponse.json(

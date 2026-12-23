@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { useSession } from 'next-auth/react';
+import { useSession, signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import styled from 'styled-components';
 import Modal from 'react-modal';
@@ -113,11 +113,18 @@ function GalleryContent() {
           <Title>갤러리</Title>
           <Subtitle>한로로의 다양한 모습을 감상하세요</Subtitle>
         </div>
-        {session && (
-          <UploadButton onClick={() => setUploadModalOpen(true)}>
-            미디어 업로드
-          </UploadButton>
-        )}
+        {/* 로그인 안 한 사람도 버튼은 보이게 하고, 누르면 로그인으로 안내 (업로드 자체는 로그인 필요) */}
+        <UploadButton
+          onClick={() => {
+            if (session) {
+              setUploadModalOpen(true);
+            } else if (confirm('사진·영상 업로드는 로그인 후 이용할 수 있어요. 구글 로그인할까요?')) {
+              signIn('google');
+            }
+          }}
+        >
+          미디어 업로드
+        </UploadButton>
       </Header>
 
       <TabBar>

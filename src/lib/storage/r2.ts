@@ -57,12 +57,15 @@ export function getPublicUrl(key: string): string {
 export async function createPresignedUploadUrl(
   key: string,
   contentType: string,
-  expiresIn = 600
+  expiresIn = 600,
+  /** 지정하면 서명에 content-length 가 포함돼, 정확히 이 크기의 파일만 올라간다 */
+  contentLength?: number
 ): Promise<{ uploadUrl: string; publicUrl: string }> {
   const command = new PutObjectCommand({
     Bucket: R2_BUCKET,
     Key: key,
     ContentType: contentType,
+    ...(contentLength ? { ContentLength: contentLength } : {}),
   });
   const uploadUrl = await getSignedUrl(getR2Client(), command, { expiresIn });
   return { uploadUrl, publicUrl: getPublicUrl(key) };

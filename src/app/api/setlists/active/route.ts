@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db/mongoose';
 import Concert from '@/lib/db/models/Concert';
 import SetList from '@/lib/db/models/SetList';
+import { PUBLIC_LIST_CACHE_HEADERS } from '@/lib/media/dataUriImage';
 
 // GET /api/setlists/active - 활성 공연의 셋리스트 (공개 API)
 export async function GET() {
@@ -12,7 +13,7 @@ export async function GET() {
     const activeConcert = await Concert.findOne({ isActive: true });
 
     if (!activeConcert) {
-      return NextResponse.json({ concert: null, setlists: [] });
+      return NextResponse.json({ concert: null, setlists: [] }, { headers: PUBLIC_LIST_CACHE_HEADERS });
     }
 
     // 해당 공연의 셋리스트 조회
@@ -23,7 +24,7 @@ export async function GET() {
     return NextResponse.json({
       concert: activeConcert,
       setlists,
-    });
+    }, { headers: PUBLIC_LIST_CACHE_HEADERS });
   } catch (error) {
     console.error('활성 셋리스트 조회 오류:', error);
     return NextResponse.json(

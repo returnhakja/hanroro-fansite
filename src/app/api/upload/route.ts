@@ -25,6 +25,12 @@ const ALLOWED_CONTENT_TYPES = [
   'video/quicktime',
 ];
 
+const MB = 1024 * 1024;
+// 업로드 크기 제한: 로그인 없이 쓰는 게시판·후기는 영상을 더 작게 제한
+const MAX_IMAGE_BYTES = 10 * MB;
+const MAX_VIDEO_BYTES_ANONYMOUS = 50 * MB; // board, review
+const MAX_VIDEO_BYTES_GALLERY = 200 * MB; // gallery (로그인 필요)
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const type = request.nextUrl.searchParams.get('type') ?? 'gallery';
@@ -44,9 +50,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       }
     }
 
-    const { filename, contentType } = (await request.json()) as {
+    const { filename, contentType, size } = (await request.json()) as {
       filename?: string;
       contentType?: string;
+      size?: number;
     };
 
     if (!filename || !contentType) {
@@ -63,13 +70,35 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       );
     }
 
+    // 크기 검증: 서명에 content-length 를 넣어 실제로 이 크기만 올라가게 한다
+    if (typeof size !== 'number' || !Number.isInteger(size) || size <= 0) {
+      return NextResponse.json(
+        { error: '파일 크기 정보가 필요합니다. 페이지를 새로고침한 뒤 다시 시도해주세요' },
+        { status: 400 }
+      );
+    }
+    const isVideo = contentType.startsWith('video/');
+    const maxBytes = isVideo
+      ? prefix === 'gallery'
+        ? MAX_VIDEO_BYTES_GALLERY
+        : MAX_VIDEO_BYTES_ANONYMOUS
+      : MAX_IMAGE_BYTES;
+    if (size > maxBytes) {
+      return NextResponse.json(
+        { error: `${isVideo ? '동영상은' : '이미지는'} ${maxBytes / MB}MB 이하만 올릴 수 있어요` },
+        { status: 413 }
+      );
+    }
+
     // 경로 조작 방지: 파일명 정규화 후 서버에서 접두사/타임스탬프 부여
     const sanitized = filename.replace(/[^a-zA-Z0-9.-]/g, '_');
     const key = `${prefix}/${Date.now()}-${sanitized}`;
 
     const { uploadUrl, publicUrl } = await createPresignedUploadUrl(
       key,
-      contentType
+      contentType,
+      600,
+      size
     );
 
     return NextResponse.json({ uploadUrl, publicUrl });

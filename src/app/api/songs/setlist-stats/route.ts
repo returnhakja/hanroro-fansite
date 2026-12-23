@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { PUBLIC_LIST_CACHE_HEADERS } from '@/lib/media/dataUriImage';
 import connectDB from '@/lib/db/mongoose';
 import SetList, { setListShowCount } from '@/lib/db/models/SetList';
 import { getDiscographySongs } from '@/data/artistData';
@@ -122,7 +123,7 @@ async function getSetlistStats(): Promise<SetlistStatsResponse> {
 export async function GET() {
   try {
     const data = await getSetlistStats();
-    return NextResponse.json(data);
+    return NextResponse.json(data, { headers: PUBLIC_LIST_CACHE_HEADERS });
   } catch (error) {
     console.error('셋리스트 집계 오류:', error);
     return NextResponse.json(
